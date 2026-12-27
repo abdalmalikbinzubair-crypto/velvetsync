@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>VelvetSync</title>
+    <style>
+      body {
+        width: 280px;
+        margin: 0;
+        padding: 16px;
+        background: #09090b;
+        color: #f4f4f5;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+      }
+      h1 {
+        margin: 0 0 4px 0;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0 0 14px 0;
+        font-size: 12px;
+        color: #a1a1aa;
+      }
+      label {
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #a1a1aa;
+        margin-bottom: 4px;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        background: #18181c;
+        border: 1px solid #26262c;
+        border-radius: 8px;
+        color: #fff;
+        padding: 8px 10px;
+        font-size: 13px;
+        margin-bottom: 10px;
+        outline: none;
+      }
+      input:focus {
+        border-color: #e11d48;
+      }
+      button {
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #fff;
+        background: #e11d48;
+      }
+      button:hover {
+        background: #f43f5e;
+      }
+      button.secondary {
+        background: #27272a;
+        margin-top: 8px;
+      }
+      .status {
+        margin-top: 10px;
+        font-size: 12px;
+        color: #10b981;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>VelvetSync</h1>
+    <p>Sync this tab at full native 1080p/4K</p>
+
+    <label for="nickname">Nickname</label>
+    <input id="nickname" type="text" placeholder="Alex" maxlength="24" />
+
+    <label for="roomId">Room Code</label>
+    <input id="roomId" type="text" placeholder="ABC123" maxlength="16" style="text-transform: uppercase; font-family: monospace;" />
+
+    <label for="wsUrl">Sync Server URL</label>
+    <input id="wsUrl" type="text" placeholder="ws://localhost:8080" />
+
+    <button id="connectBtn">Connect Tab to Room</button>
+    <button id="disconnectBtn" class="secondary" style="display: none;">Disconnect</button>
+    <div id="status" class="status"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

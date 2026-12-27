@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "VelvetSync — 1080p/4K Watch Party",
+  "version": "1.0.0",
+  "description": "Sync HBO Max, Netflix, YouTube, and any HTML5 video at full native 1080p/4K quality.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VelvetSync"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["netflix-bridge.js"],
+      "matches": ["*://*.netflix.com/*"]
+    }
+  ]
+}
