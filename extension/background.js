@@ -4,7 +4,7 @@ let state = {
   connected: false,
   roomId: '',
   nickname: 'Guest',
-  wsUrl: 'ws://localhost:8080',
+  wsUrl: 'wss://watchparty-sync-server.onrender.com',
   peerCount: 0,
 };
 

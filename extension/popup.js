@@ -20,7 +20,7 @@ function renderState(state) {
 chrome.storage.local.get(['roomId', 'nickname', 'wsUrl'], (data) => {
   if (data.nickname) nicknameInput.value = data.nickname;
   if (data.roomId) roomIdInput.value = data.roomId;
-  wsUrlInput.value = data.wsUrl || 'ws://localhost:8080';
+  wsUrlInput.value = data.wsUrl || 'wss://watchparty-sync-server.onrender.com';
 });
 
 chrome.runtime.sendMessage({ type: 'vs_get_state' }, (res) => {

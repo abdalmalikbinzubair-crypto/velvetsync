@@ -250,6 +250,36 @@ wss.on('connection', (ws) => {
         break;
       }
 
+      case 'chat_message': {
+        const text = String(msg.text || '').trim().slice(0, 400);
+        if (!text) break;
+        broadcast(room, {
+          type: 'chat_message',
+          message: {
+            id: crypto.randomUUID(),
+            senderId: currentClient.id,
+            sender: currentClient.nickname,
+            text,
+            timestamp: Date.now(),
+          },
+        });
+        break;
+      }
+
+      case 'reaction': {
+        const emoji = String(msg.emoji || '').slice(0, 8);
+        if (!emoji) break;
+        broadcast(room, {
+          type: 'reaction',
+          reaction: {
+            id: crypto.randomUUID(),
+            emoji,
+            sender: currentClient.nickname,
+          },
+        });
+        break;
+      }
+
       case 'rtc_offer':
       case 'rtc_answer':
       case 'rtc_ice':
